@@ -7,3 +7,9 @@ This project is a small intrusion detection lab created primarily for me to prac
 - Graylog
 - KVM/Virsh
 - Systemctl
+
+## Architecture
+
+## Setup Steps
+
+## Conclusion / Lessons Learned
