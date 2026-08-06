@@ -162,13 +162,13 @@ networks:
 
 Upon restarting the services, the Keycloak web interface successfully negotiated a secure, encrypted connection using our custom PKI!
 
-![Screenshot of a website showing the link of the Keycloak website with a https connection.](.//Media/https.png)
+![Screenshot of a website showing the link of the Keycloak website with a https connection.](./Media/https.png)
 
 ## MFA Setup for Zero-Trust Enforcement
 For the final phase of the project, I returned to the Keycloak admin console to harden the user access policies. By default, standard authentication requires only a username and password. to harden the process, I modified the standard registration flow to mandate Time-Based One-Time Password (TOTP) for all users. 
 
-![Screenshot showing a new flow being created in Keycloak.](.//Media/Flow%Screen%1)
-![Photo showing the completed flow for the new MFA section.](.//Media/Flow%Setup)
+![Screenshot showing a new flow being created in Keycloak.](./Media/Flow%Screen%1)
+![Photo showing the completed flow for the new MFA section.](./Media/Flow%Setup)
 
 By enforcing this at the identity provider level, any application utilizing this Keycloak instance for authentication automatically inherits strong MFA requirements, fulfilling both the "something  you know" and "something you have" security factors. 
 
