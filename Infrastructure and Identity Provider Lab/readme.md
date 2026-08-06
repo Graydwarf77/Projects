@@ -1,3 +1,5 @@
+
+https://github.com/user-attachments/assets/3563d06b-14ff-410b-86f7-242d17ab5ba4
 # Project Overview: Enterprise IAM & Two-Tier PKI Zero-Trust Lab
 While I had previously studied PKI infrastructure in my university coursework, I built this lab to bridge the gap between the theoretical learning I did then, and the hands on security engineering I do now. My goal was to deploy enterprise-grade authentication resources from the ground up, enforcing modern cryptographic standards and multi-factor authentication.
 
@@ -172,7 +174,7 @@ For the final phase of the project, I returned to the Keycloak admin console to 
 
 By enforcing this at the identity provider level, any application utilizing this Keycloak instance for authentication automatically inherits strong MFA requirements, fulfilling both the "something  you know" and "something you have" security factors. 
 
-<video src="https://github.com/Infrastructure and Identity Provider Lab/Media/MFA_Flow.mp4" controls="controls" style="max-width: 100%;"></video>
+<video src="https://github.com/user-attachments/assets/c3ca14c1-02e6-419d-869b-a1826b7b4a4e" controls="controls" style="max-width: 100%;"></video>
 
 ## Key Takeaways
 * **Containerization Accelerates Deployment:** Shifting from heavy virtual machines to Docker drastically reduced infrastructure overhead. The ability to define complex, multi-node environments in a single YAML file is incredibly powerful, and I plan to utilize containerization heavily in future infrastructure builds.
