@@ -167,7 +167,7 @@ Upon restarting the services, the Keycloak web interface successfully negotiated
 ## MFA Setup for Zero-Trust Enforcement
 For the final phase of the project, I returned to the Keycloak admin console to harden the user access policies. By default, standard authentication requires only a username and password. to harden the process, I modified the standard registration flow to mandate Time-Based One-Time Password (TOTP) for all users. 
 
-![Screenshot showing a new flow being created in Keycloak.](./Media/FlowScreen1.png)
+![Screenshot showing a new flow being created in Keycloak.](./Media/Flow Screen 1.png)
 ![Photo showing the completed flow for the new MFA section.](./Media/FlowSetup.png)
 
 By enforcing this at the identity provider level, any application utilizing this Keycloak instance for authentication automatically inherits strong MFA requirements, fulfilling both the "something  you know" and "something you have" security factors. 
