@@ -172,7 +172,7 @@ For the final phase of the project, I returned to the Keycloak admin console to 
 
 By enforcing this at the identity provider level, any application utilizing this Keycloak instance for authentication automatically inherits strong MFA requirements, fulfilling both the "something  you know" and "something you have" security factors. 
 
-[Insert Video/GIF of going through the MFA registration flow]
+<video src="https://github.com/Infrastructure and Identity Provider Lab/Media/MFA_Flow.mp4" controls="controls" style="max-width: 100%;"></video>
 
 ## Key Takeaways
 * **Containerization Accelerates Deployment:** Shifting from heavy virtual machines to Docker drastically reduced infrastructure overhead. The ability to define complex, multi-node environments in a single YAML file is incredibly powerful, and I plan to utilize containerization heavily in future infrastructure builds.
