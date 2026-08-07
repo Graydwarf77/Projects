@@ -3,4 +3,4 @@ This repo is a collection of my projects relating to IT and Cybersecurity. It is
 
 ## Index
 - [IDS Lab](./IDS-lab) - An Ubuntu based IDS setup using Suricata and Graylog.
-- [IDS Lab](./Infrastructure*and*Identity*Provider*Lab) - Building out authentication and PKI infrastructure to explore their role in cybersecurity.
+- [Infrastructure and IDP Lab](<./Infrastructure and Identity Provider Lab>) - Building out authentication and PKI infrastructure to explore their role in cybersecurity.
