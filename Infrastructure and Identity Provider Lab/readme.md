@@ -1,5 +1,3 @@
-
-https://github.com/user-attachments/assets/3563d06b-14ff-410b-86f7-242d17ab5ba4
 # Project Overview: Enterprise IAM & Two-Tier PKI Zero-Trust Lab
 While I had previously studied PKI infrastructure in my university coursework, I built this lab to bridge the gap between the theoretical learning I did then, and the hands on security engineering I do now. My goal was to deploy enterprise-grade authentication resources from the ground up, enforcing modern cryptographic standards and multi-factor authentication.
 
@@ -54,13 +52,13 @@ networks:
 Both services spun up cleanly, allowing me to transition immediately into security configuration.
 
 ## Identity Provider Initialization & Hardening
-Once Keycloak was online, my first priority was establishing a secure baseline. I immediately cycled the default administrative credentials and implemented a robust global password policy.
+Once Keycloak was online, my first priority was establishing a secure baseline. I immediately cycled the default administrative credentials and implemented a robust global password policy (14 Char min, Requiring Upper-Case, Special Char, and Number).
 
 To simulate a real-world enterprise environment, I implemented Role-Based Access Control (RBAC) by defining specific organizational groups (e.g., Security-Admins and Standard-Users) and provisioning test accounts within them. This foundational structure became useful later when testing authentication flows.
 
 ## Establishing the Public Key Infrastructure (PKI)
 
-The most complex engineering phas was establishing the Certificate Authority. The primary objective was to eliminate default HTTP traffic, as it is unencrypted and is therefore vulnerable to Man in the Middle attacks. 
+The most complex engineering phase was establishing the Certificate Authority. The primary objective was to eliminate default HTTP traffic, as it is unencrypted and is therefore vulnerable to Man in the Middle attacks. 
 
 1. **The Root CA**
 
@@ -74,7 +72,7 @@ Next, I generated the self-signed Root Certificate using that key:
 
 2. **The Intermediate (Issuing) CA**
 
-Best practice dictates that a Root CA should never issue day-today certificates. Therefore, I generated a seperate private key for an Intermediate CA. 
+Best practice dictates that a Root CA should never issue day-today certificates. Therefore, I generated a separate private key for an Intermediate CA. 
 
 `openssl genrsa -aes256 -out intermediate.key 4096`
 
@@ -87,7 +85,7 @@ I then generated a Certificate Signing Request (CSR) for the Intermediate CA and
 
 3. **Application Deployment (Leaf Certificate)**
 
-With the two-tier hierarchy established, I looked to generate a final CSR for the keycloak server. This was a slightly different setup than the previous steps, as I had to create a .cnf file to generate the key and CSR. This is because the simple openssl commands I was using before will generate the cert based on outdated security standards, and won't inject the proper information needed to allow the cert to be trusted. 
+With the two-tier hierarchy established, I looked to generate a final CSR for the Keycloak server. This was a slightly different setup than the previous steps, as I had to create a .cnf file to generate the key and CSR. This is because the simple openssl commands I was using before will generate the cert based on outdated security standards, and won't inject the proper information needed to allow the cert to be trusted. 
 
 ```
 keycloak.cnf
@@ -113,7 +111,7 @@ Now, with this config file set up, I will use it to generate the private key and
 
 `openssl req -new -newkey rsa:2048 -nodes -keyout keycloak.key -out keycloak.csr -config keycloak.cnf -subj "/C=US/ST=WA/O=Ukai Palace Lab/CN=Keycloak Identity Provider"`
 
-Afterwards, I generated the leaf certificate for my keycloak instance using the certificate signing request I had just generated. 
+Afterwards, I generated the leaf certificate for my Keycloak instance using the certificate signing request I had just generated. 
 
 `openssl x509 -req -in keycloak.csr -CA ../intermediate_files/intermediate.crt -CAkey ../intermediate_files/intermediate.key -CAcreateserial -out keycloak.crt -days 47 -sha256`
 
@@ -172,7 +170,7 @@ For the final phase of the project, I returned to the Keycloak admin console to 
 ![Screenshot showing a new flow being created in Keycloak.](./Media/FlowScreen1.png)
 ![Photo showing the completed flow for the new MFA section.](./Media/FlowSetup.png)
 
-By enforcing this at the identity provider level, any application utilizing this Keycloak instance for authentication automatically inherits strong MFA requirements, fulfilling both the "something  you know" and "something you have" security factors. 
+By enforcing this at the identity provider level, any application utilizing this Keycloak instance for authentication automatically inherits strong MFA requirements, fulfilling both the "something  you know" and "something you have" security factors. Finally, I verified that the my flow was working by going through the MFA setup with a standard user account. 
 
 <video src="https://github.com/user-attachments/assets/c3ca14c1-02e6-419d-869b-a1826b7b4a4e" controls="controls" style="max-width: 100%;"></video>
 
